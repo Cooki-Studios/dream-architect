@@ -100,6 +100,7 @@ target_position = Vector2(0, 96)
 hit_from_inside = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=650691982]
+z_index = 1
 material = SubResource("ShaderMaterial_qhqgy")
 texture = ExtResource("2_g2els")
 hframes = 3

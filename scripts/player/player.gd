@@ -42,8 +42,8 @@ func respawn():
 
 
 func _process(_delta: float) -> void:
-	$AnimationTree.set("parameters/conditions/idle", is_on_floor and velocity.x == 0)
-	$AnimationTree.set("parameters/conditions/walk_right", walking and is_on_floor and velocity.x != 0)
+	$AnimationTree.set("parameters/conditions/idle", is_on_floor() and velocity.x == 0)
+	$AnimationTree.set("parameters/conditions/walk_right", walking and is_on_floor() and velocity.x != 0)
 
 
 func _physics_process(delta: float) -> void:

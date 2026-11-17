@@ -7,10 +7,24 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m6ptm"]
 shader = ExtResource("2_6csdh")
-shader_parameter/shine_color = Color(1, 1, 1, 1)
-shader_parameter/shine_progress = 0.0
-shader_parameter/shine_size = 0.1
-shader_parameter/shine_angle = 45.0
+shader_parameter/m = -0.7
+shader_parameter/c = 0.0
+shader_parameter/x_offset = 0.0
+shader_parameter/y_offset = 0.0
+shader_parameter/thickness = 0.1
+shader_parameter/line_color = Color(1, 1, 1, 0.4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_egpjd"]
+shader = ExtResource("2_6csdh")
+shader_parameter/m = -0.7
+shader_parameter/c = -1.15
+shader_parameter/x_offset = 0.0
+shader_parameter/y_offset = 0.0
+shader_parameter/thickness = 0.05
+shader_parameter/line_color = Color(1, 1, 1, 0.4)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ty81x"]
+blend_mode = 1
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0xm2m"]
 resource_name = "Tiles"
@@ -1060,6 +1074,21 @@ offset_right = -9.0
 offset_bottom = -1.0
 color = Color(1, 1, 1, 0)
 script = ExtResource("3_egpjd")
+
+[node name="Window" type="ColorRect" parent="Window" unique_id=265682049]
+material = SubResource("ShaderMaterial_egpjd")
+layout_mode = 0
+offset_right = 46.0
+offset_bottom = 38.0
+color = Color(1, 1, 1, 0)
+script = ExtResource("3_egpjd")
+
+[node name="Polygon2D" type="Polygon2D" parent="Window" unique_id=290457419]
+z_index = 1
+material = SubResource("CanvasItemMaterial_ty81x")
+position = Vector2(-1, -1)
+color = Color(1, 1, 1, 0.27058825)
+polygon = PackedVector2Array(1, 39, 33, 61, 79, 61, 79, 44, 47, 1, 47, 39)
 
 [node name="Tilemap" type="Node2D" parent="." unique_id=1927938233]
 

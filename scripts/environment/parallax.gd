@@ -1,7 +1,7 @@
 extends Parallax2D
 
 
-@onready var camera: Camera2D = $"../Camera2D"
+#@onready var camera: Camera2D = $"../Camera2D"
 @onready var player_cam: Camera2D = $"../Control/SubViewportContainer/SubViewport/Main/Player/Camera2D"
 
 

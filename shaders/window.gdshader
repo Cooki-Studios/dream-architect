@@ -1,18 +1,23 @@
 shader_type canvas_item;
 
-uniform vec4 shine_color : source_color = vec4(1.0);
-uniform float shine_progress : hint_range(0.0, 1.0, 0.01) = 0.0;
-uniform float shine_size : hint_range(0.01, 1.0, 0.01) = 0.1;
-uniform float shine_angle : hint_range(0.0, 89.9, 0.1) = 45.0;
-
-float scale(float value, float inMin, float inMax, float outMin, float outMax) {
-    return (value - inMin) * (outMax - outMin) / (inMax - inMin) + outMin;
-}
+uniform float m = -1.0;
+uniform float c = 0.0;
+uniform float x_offset = 0.0;
+uniform float y_offset = 0.0;
+uniform float thickness = 0.1;
+uniform vec4 line_color : source_color = vec4(1.0, 1.0, 1.0, 0.4);
 
 void fragment() {
-    COLOR = texture(TEXTURE, UV);
-	float slope = tan(radians(shine_angle));
-	float progress = scale(shine_progress, 0.0, 1.0, -1.0 - shine_size - shine_size * slope, 1.0 * slope);
-    float shine = step(slope * UV.x - UV.y, progress + shine_size + shine_size * slope) - step(slope * UV.x - UV.y, progress);
-    COLOR.rgba = vec4(shine_color.rgb, shine * shine_color.a);
+	vec2 p = vec2(UV.x - x_offset, (1.0 - UV.y) - y_offset);
+	
+	float inv_len = inversesqrt(m * m + 1.0);
+	float half_t = thickness * 0.5;
+	float r = m * p.x - p.y + c;
+	
+	float d = abs(r - round(r)) * inv_len;
+	
+	float line = 1.0 - step(half_t, d);
+	float a = line * line_color.a;
+	
+	COLOR = vec4(line_color.rgb, a);
 }
